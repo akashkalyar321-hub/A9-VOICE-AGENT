@@ -1,6 +1,7 @@
+
 {
   "name": "a9-voice-agent",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "A9 Voice Agent for Windows",
   "main": "electron/main.cjs",
   "author": "A9",
