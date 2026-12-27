@@ -1,0 +1,53 @@
+{
+  "name": "a9-voice-agent",
+  "version": "1.0.2",
+  "description": "A9 Voice Agent for Windows",
+  "main": "electron/main.cjs",
+  "author": "A9",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis",
+    "dist:portable": "electron-builder --win portable"
+  },
+  "devDependencies": {
+    "7zip-bin": "^5.2.0",
+    "electron": "34.2.0",
+    "electron-builder": "25.1.8"
+  },
+  "dependencies": {
+    "electron-updater": "6.3.9"
+  },
+  "build": {
+    "appId": "com.a9.voiceagent",
+    "productName": "A9 Voice Agent",
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "electron/**/*",
+      "ui/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis"
+      ],
+      "artifactName": "A9-VOICE-AGENT-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "publish": [
+      {
+        "provider": "github",
+        "owner": "akashkalyar321-hub",
+        "repo": "A9-VOICE-AGENT",
+        "releaseType": "release"
+      }
+    ]
+  }
+}
